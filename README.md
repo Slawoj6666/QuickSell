@@ -66,9 +66,9 @@ do frontend-u użyty jest React z Vite dla możliwości szybkiego i prostego zob
 ### backend
 do Backend-u jest użyte node-js dla, jego dobrej dokumentacji i niskiego progu znajomości, z użycią biblioteką cors,express i dotenv.
 ### bazy dane
-PostgreSQL:
-używana do przechowywania użytkowników, kategori, podstawowych danych ogłoszeń, i ogłoszeń obserowanych. \
-MongoDB:
+#### PostgreSQL
+używana do przechowywania użytkowników, kategori, podstawowych danych ogłoszeń, i ogłoszeń obserowanych. 
+#### MongoDB
 używana dla bardziej dynamicznych danych takich jak wiadomości czatu i elastycznych atrybutuw ogłoszeń.
 używane do przechowywania bardziej dynamicznych danych takich jak wiadomości czatu, elastycznych atrybut ogłoszeń.
 
