@@ -4,5 +4,8 @@
 	"scripts": {
 		"install:all": "npm install && npm --prefix server install && npm --prefix client install",
 		"dev": "concurrently \"npm --prefix server run dev\" \"npm --prefix client run dev\""
+	},
+	"dependencies": {
+		"concurrently": "^10.1.0"
 	}
 }
