@@ -41,6 +41,13 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 
+try {
+  await initTables();
+} catch (err) {
+  console.error("Server startup aborted due to DB error.");
+  process.exit(1);
+}
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
