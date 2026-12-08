@@ -22,8 +22,11 @@ QuickSell/
 └── server/                   # Backend (Node.js + Express)
     ├── src/
     │   ├── controllers/      # Logika obsługi żądań
-    │   ├── routes/           # Definicje ścieżek (endpointów) API
+    │   │       └── authcontroller.js # logowania,tworezenia użytkowników
+    │   ├── routes/ # Definicje ścieżek (endpointów) API
+    │   │       └── authRoutes.js # routs do logowania tworzenia i sprawdzenia użytkownika
     │   ├── middleware/       # Funkcje pośredniczące (autoryzacja, obsługa błędów)
+    │   │       └── AuthMiddleware.js # middleware sprwdzający czy użytkowik jest zalogowany
     │   └── index.js          # Punkt wejścia serwera
     ├── .env.example          # Przykładowa konfiguracja zmiennych środowiskowych
     └── package.json          # Zależności backendu
@@ -60,6 +63,7 @@ Vite - 8.3.6 \
 cors - 2.8.6 \
 dotenv - 18.0.10 \
 express - 5.3.0 \
+express-sqssion 1.19.0 \
 node - 3 ( 18.12+) 
 ### frontend
 do frontend-u użyty jest React z Vite dla możliwości szybkiego i prostego zobaczenia zmian w codzie frontend-u.
@@ -71,6 +75,17 @@ używana do przechowywania użytkowników, kategori, podstawowych danych ogłosz
 #### MongoDB
 używana dla bardziej dynamicznych danych takich jak wiadomości czatu i elastycznych atrybutuw ogłoszeń.
 używane do przechowywania bardziej dynamicznych danych takich jak wiadomości czatu, elastycznych atrybut ogłoszeń.
+## Funkcje aplikacji
+połączenie z bazą postgresql 
+aktualnie aplikacja ma możliwości stworzenia użytkownika, zalogowanie i sprawdzenia czy użytkowika jest zalogowany za pomocą express-session
+
+
+
+
+
+
+
+
 
 # Twórcy
 Grupa 4
