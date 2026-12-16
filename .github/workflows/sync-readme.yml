@@ -1,8 +1,13 @@
 name: Sync README Dependencies
+
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-    paths: ['package.json']
+    paths:
+      - 'package.json'
+      - 'client/package.json'
+      - 'server/package.json'
 
 permissions:
   contents: write
@@ -12,11 +17,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/update-readme.js
-      - name: Commit changes
+
+      - name: Update README dependencies
+        run: node scripts/update-readme.js
+
+      - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
