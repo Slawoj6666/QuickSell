@@ -59,12 +59,23 @@ Po uruchomieniu aplikacja będzie dostępna pod adresami:
 ### wersje zależności
 #### client (frontend)
 <!-- CLIENT-DEPS:START -->
+- **react**: `^19.3.1`
+- **react-dom**: `^19.3.1`
 <!-- CLIENT-DEPS:END -->
 #### server (frontend)
 <!-- SERVER-DEPS:START -->
+- **bcrypt**: `^6.0.0`
+- **concurrently**: `^10.1.0`
+- **cors**: `^2.8.6`
+- **dotenv**: `^18.0.10`
+- **express**: `^5.3.0`
+- **express-session**: `^1.19.0`
+- **nodemon**: `^3.1.14`
+- **pg**: `^8.23.1`
 <!-- SERVER-DEPS:END -->
 #### shared
 <!-- ROOT-DEPS:START -->
+- **concurrently**: `^10.1.0`
 <!-- ROOT-DEPS:END -->
 ### frontend
 do frontend-u użyty jest React z Vite dla możliwości szybkiego i prostego zobaczenia zmian w codzie frontend-u.
