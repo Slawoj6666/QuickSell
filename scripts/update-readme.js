@@ -1,15 +1,27 @@
 const fs = require('fs');
 
-const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-const readme = fs.readFileSync('README.md', 'utf8');
+function formatDeps(pkgPath) {
+  if (!fs.existsSync(pkgPath)) return '_No dependencies found._';
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+  const deps = pkg.dependencies || {};
 
-const depsList = Object.entries(pkg.dependencies || {})
-  .map(([name, version]) => `- **${name}**: \`${version}\``)
-  .join('\n');
+  const entries = Object.entries(deps);
+  if (entries.length === 0) return '_No dependencies._';
 
-const updatedReadme = readme.replace(
-  /<!-- DEPS:START -->[\s\S]*?<!-- DEPS:END -->/,
-  `<!-- DEPS:START -->\n${depsList}\n<!-- DEPS:END -->`
-);
+  return entries
+    .map(([name, version]) => `- **${name}**: \`${version}\``)
+    .join('\n');
+}
 
-fs.writeFileSync('README.md', updatedReadme);
+function replaceSection(content, tag, replacement) {
+  const regex = new RegExp(`(<!-- ${tag}:START -->)[\\s\\S]*?(<!-- ${tag}:END -->)`);
+  return content.replace(regex, `$1\n${replacement}\n$2`);
+}
+
+let readme = fs.readFileSync('README.md', 'utf8');
+
+readme = replaceSection(readme, 'ROOT-DEPS', formatDeps('package.json'));
+readme = replaceSection(readme, 'CLIENT-DEPS', formatDeps('client/package.json'));
+readme = replaceSection(readme, 'SERVER-DEPS', formatDeps('server/package.json'));
+
+fs.writeFileSync('README.md', readme);
