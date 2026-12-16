@@ -57,8 +57,15 @@ Po uruchomieniu aplikacja będzie dostępna pod adresami:
 
 ## użyte technologie
 ### wersje zależności
-<!-- DEPS:START -->
-<!-- DEPS:END -->
+#### client (frontend)
+<!-- CLIENT-DEPS:START -->
+<!-- CLIENT-DEPS:END -->
+#### server (frontend)
+<!-- SERVER-DEPS:START -->
+<!-- SERVER-DEPS:END -->
+#### shared
+<!-- ROOT-DEPS:START -->
+<!-- ROOT-DEPS:END -->
 ### frontend
 do frontend-u użyty jest React z Vite dla możliwości szybkiego i prostego zobaczenia zmian w codzie frontend-u.
 ### backend
